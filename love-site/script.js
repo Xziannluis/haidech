@@ -58,6 +58,17 @@ const PHOTO_FILES = [
   "photos/photo-49.jpg",
   "photos/photo-50.jpg",
   "photos/photo-51.jpg",
+  "photos/photo-52.jpg",
+  "photos/photo-53.jpg",
+  "photos/photo-54.jpg",
+  "photos/photo-55.jpg",
+  "photos/photo-56.jpg",
+  "photos/photo-57.jpg",
+  "photos/photo-58.jpg",
+  "photos/photo-59.jpg",
+  "photos/photo-60.jpg",
+  "photos/photo-61.jpg",
+  "photos/photo-62.jpg",
 ];
 // Clips join photos in the animated stage; add or remove MP4 paths as needed.
 const VIDEO_FILES = [
@@ -81,6 +92,12 @@ const VIDEO_FILES = [
   "videos/video-18.mp4",
   "videos/video-19.mp4",
   "videos/video-20.mp4",
+  "videos/video-21.mp4",
+  "videos/video-22.mp4",
+  "videos/video-23.mp4",
+  "videos/video-24.mp4",
+  "videos/video-25.mp4",
+  "videos/video-26.mp4",
 ];
 const PLACEHOLDER_FILES = [
   "photos/placeholder-01.svg",
