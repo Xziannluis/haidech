@@ -211,8 +211,14 @@ h2 em {
   border: 1px solid rgb(227 200 138 / 50%);
   border-radius: 48% 52% 43% 57%;
   content: "";
+  opacity: 0;
   filter: drop-shadow(0 0 8px rgb(227 200 138 / 24%));
   mask-image: radial-gradient(ellipse, #000 45%, transparent 76%);
+  transition: opacity 420ms ease;
+}
+
+.photo-pop-slot.has-photo::after {
+  opacity: 1;
 }
 
 .photo-pop {
@@ -620,10 +626,6 @@ main,
 
   .photo-pop-slot::after {
     inset: 18% 15%;
-  }
-
-  .photo-pop-slot:nth-child(n + 9) {
-    display: none;
   }
 }
 

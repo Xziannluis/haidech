@@ -23,13 +23,17 @@ const PHOTO_CHANGE_MS = 1500;
 const PHOTO_CROSSFADE_MS = 420;
 const photoPopLayouts = {
   desktop: [
-    [1, 6, 18, -7], [77, 7, 16, 6], [36, 16, 12, -5], [89, 29, 12, 8],
-    [3, 43, 16, 3], [68, 39, 19, -8], [20, 70, 15, 6], [87, 75, 14, -4],
-    [46, 88, 17, 5], [3, 87, 14, -6], [79, 55, 12, 6], [54, 4, 13, -5],
+    [1, 5, 14, -7], [77, 6, 13, 6], [24, 4, 11, -5], [45, 3, 12, 8],
+    [89, 24, 10, 8], [3, 30, 13, 3], [18, 35, 12, -8], [74, 34, 14, 4],
+    [54, 25, 11, 5], [89, 49, 12, -4], [2, 57, 14, -6], [23, 64, 11, 6],
+    [70, 65, 13, -8], [45, 55, 14, 5], [89, 82, 12, 6], [4, 83, 13, -6],
+    [34, 86, 11, -4], [60, 88, 14, 7], [32, 19, 10, 6], [62, 10, 12, -5],
+    [12, 72, 10, 5], [82, 9, 10, -7], [49, 74, 11, -5], [93, 65, 9, 3],
   ],
   mobile: [
-    [0, 5, 39, -6], [66, 10, 32, 5], [2, 30, 31, 5], [70, 40, 28, -5],
-    [0, 58, 33, -7], [67, 72, 31, 4], [28, 86, 39, 7], [34, 12, 26, -4],
+    [0, 4, 31, -6], [67, 7, 29, 5], [2, 20, 28, 5], [72, 25, 25, -5],
+    [0, 42, 29, -7], [69, 48, 27, 4], [4, 63, 30, 7], [68, 69, 28, -6],
+    [32, 83, 34, 5], [36, 1, 25, -4], [38, 35, 25, 4], [36, 58, 27, -4],
   ],
 };
 
@@ -84,6 +88,7 @@ async function changePopPhotos(count = 2) {
       if (previousImage) {
         previousImage.classList.remove("is-visible");
         previousImage.classList.add("is-leaving");
+        slot.classList.remove("has-photo");
         await new Promise((resolve) => window.setTimeout(resolve, PHOTO_CROSSFADE_MS));
         previousImage.remove();
       }
@@ -100,11 +105,13 @@ async function changePopPhotos(count = 2) {
       slot.dataset.photo = source;
       await new Promise((resolve) => {
         image.onload = () => {
+          slot.classList.add("has-photo");
           requestAnimationFrame(() => image.classList.add("is-visible"));
           resolve();
         };
         image.onerror = () => {
           slot.dataset.photo = "";
+          slot.classList.remove("has-photo");
           image.remove();
           photoStatus.textContent = "Some photos could not be loaded. Check photos/photo-list.js.";
           resolve();
@@ -129,10 +136,9 @@ function startPhotoPopAnimation() {
   }
 
   createPhotoPopSlots();
-  changePopPhotos(3);
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.setInterval(() => changePopPhotos(2), PHOTO_CHANGE_MS);
-  }
+  const initialPhotoCount = window.matchMedia("(max-width: 760px)").matches ? 6 : 8;
+  changePopPhotos(initialPhotoCount);
+  window.setInterval(() => changePopPhotos(2), PHOTO_CHANGE_MS);
 }
 
 function renderMessages() {
