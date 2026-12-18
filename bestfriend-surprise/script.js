@@ -6,7 +6,6 @@ const passwordInput = document.querySelector("#bestfriend-password");
 const passwordError = document.querySelector("#password-error");
 const passwordGate = document.querySelector("#password-gate");
 const surpriseSite = document.querySelector("#surprise-site");
-const photoGrid = document.querySelector("#photo-grid");
 const photoPopStage = document.querySelector("#photo-pop-stage");
 const photoStatus = document.querySelector("#photo-status");
 const noteList = document.querySelector("#note-list");
@@ -14,12 +13,9 @@ const openLetterButton = document.querySelector("#open-letter");
 const letterModal = document.querySelector("#letter-modal");
 const letterContent = document.querySelector("#letter-content");
 const closeLetterButtons = document.querySelectorAll("[data-close-letter]");
-const musicChooseButton = document.querySelector("#music-choose");
-const musicFileInput = document.querySelector("#music-file");
 const musicAudio = document.querySelector("#friend-song");
 const musicToggle = document.querySelector("#music-toggle");
 const musicStatus = document.querySelector("#music-status");
-let musicObjectUrl = "";
 let photoPopSlots = [];
 let photoChangeInProgress = false;
 
@@ -110,6 +106,7 @@ async function changePopPhotos(count = 2) {
         image.onerror = () => {
           slot.dataset.photo = "";
           image.remove();
+          photoStatus.textContent = "Some photos could not be loaded. Check photos/photo-list.js.";
           resolve();
         };
         image.src = `photos/${encodeURIComponent(source)}`;
@@ -122,52 +119,20 @@ async function changePopPhotos(count = 2) {
 }
 
 function startPhotoPopAnimation() {
+  const photos = window.BEST_FRIEND_PHOTOS;
+  if (!Array.isArray(photos)) {
+    throw new Error("Photo list is missing. Check photos/photo-list.js.");
+  }
+  if (photos.length === 0) {
+    photoStatus.textContent = "Add photos to the photos folder to see the animated memories.";
+    return;
+  }
+
   createPhotoPopSlots();
   changePopPhotos(3);
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     window.setInterval(() => changePopPhotos(2), PHOTO_CHANGE_MS);
   }
-}
-
-function renderPhotos() {
-  const photos = window.BEST_FRIEND_PHOTOS;
-  if (!Array.isArray(photos)) {
-    throw new Error("Photo list is missing. Check photos/photo-list.js.");
-  }
-
-  if (photos.length === 0) {
-    photoStatus.textContent =
-      "Your photo memories will appear here when you add them to the photos folder.";
-    return;
-  }
-
-  let loadedPhotos = 0;
-  let failedPhotos = 0;
-  photos.forEach((source) => {
-    const card = document.createElement("figure");
-    card.className = "photo-card";
-    const image = document.createElement("img");
-    image.alt = "A favorite memory together";
-    image.loading = "lazy";
-    image.onload = () => {
-      loadedPhotos += 1;
-      if (loadedPhotos + failedPhotos === photos.length && failedPhotos === 0) {
-        photoStatus.textContent = "";
-      }
-    };
-    image.onerror = () => {
-      failedPhotos += 1;
-      card.remove();
-      if (loadedPhotos + failedPhotos === photos.length) {
-        photoStatus.textContent = failedPhotos === photos.length
-          ? "No photos could be loaded. Check the filenames in photos/photo-list.js."
-          : "Some photos could not be loaded. Check the filenames in photos/photo-list.js.";
-      }
-    };
-    image.src = `photos/${encodeURIComponent(source)}`;
-    card.append(image);
-    photoGrid.append(card);
-  });
 }
 
 function renderMessages() {
@@ -210,53 +175,32 @@ letterModal.addEventListener("click", (event) => {
   if (event.target === letterModal) letterModal.close();
 });
 
-musicFileInput.addEventListener("change", () => {
-  const [file] = musicFileInput.files;
-  if (!file) return;
-  if (!file.type.startsWith("audio/")) {
-    musicStatus.textContent = "Choose a supported audio file.";
-    musicFileInput.value = "";
-    return;
-  }
-
-  musicAudio.pause();
-  if (musicObjectUrl) URL.revokeObjectURL(musicObjectUrl);
-  musicObjectUrl = URL.createObjectURL(file);
-  musicAudio.src = musicObjectUrl;
-  musicToggle.disabled = false;
-  musicToggle.textContent = "Play";
-  musicToggle.setAttribute("aria-pressed", "false");
-  musicStatus.textContent = file.name;
-  musicFileInput.value = "";
-});
-
-musicChooseButton.addEventListener("click", () => musicFileInput.click());
 musicToggle.addEventListener("click", async () => {
-  if (musicAudio.paused) {
-    try {
-      await musicAudio.play();
-    } catch (error) {
-      musicStatus.textContent = "This audio file could not be played in your browser.";
-      console.warn("Selected audio could not be played:", error.message);
-    }
+  if (!musicAudio.paused) {
+    musicAudio.pause();
     return;
   }
-  musicAudio.pause();
+
+  try {
+    await musicAudio.play();
+  } catch (error) {
+    musicStatus.textContent = "Add a licensed MP3 as music/song.mp3.";
+    console.warn("Local music could not be started:", error.message);
+  }
 });
 
 musicAudio.addEventListener("play", () => {
-  musicToggle.textContent = "Pause";
+  musicToggle.textContent = "Pause music";
   musicToggle.setAttribute("aria-pressed", "true");
+  musicStatus.textContent = "Music is playing.";
 });
 musicAudio.addEventListener("pause", () => {
-  musicToggle.textContent = "Play";
+  musicToggle.textContent = "Tap to start";
   musicToggle.setAttribute("aria-pressed", "false");
+  if (!musicAudio.error) musicStatus.textContent = "Music paused.";
 });
 musicAudio.addEventListener("error", () => {
-  musicStatus.textContent = "This audio file could not be loaded.";
-});
-window.addEventListener("beforeunload", () => {
-  if (musicObjectUrl) URL.revokeObjectURL(musicObjectUrl);
+  musicStatus.textContent = "Add a licensed MP3 as music/song.mp3.";
 });
 
 passwordForm.addEventListener("submit", (event) => {
@@ -268,7 +212,6 @@ passwordForm.addEventListener("submit", (event) => {
     return;
   }
 
-  renderPhotos();
   renderMessages();
   renderLetter();
   passwordError.textContent = "";

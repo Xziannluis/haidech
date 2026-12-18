@@ -12,10 +12,10 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="style.css?v=2">
-    <script src="photos/photo-list.js?v=2" defer></script>
-    <script src="messages/messages.js?v=2" defer></script>
-    <script src="script.js?v=2" defer></script>
+    <link rel="stylesheet" href="style.css?v=4">
+    <script src="photos/photo-list.js?v=4" defer></script>
+    <script src="messages/messages.js?v=4" defer></script>
+    <script src="script.js?v=4" defer></script>
   </head>
   <body>
     <section class="gate" id="password-gate" aria-labelledby="gate-title">
@@ -47,12 +47,10 @@
       </div>
 
       <aside class="music-player" aria-label="Music controls">
-        <audio id="friend-song" preload="none"></audio>
-        <button class="music-player__choose" id="music-choose" type="button">Choose music</button>
-        <input id="music-file" type="file" accept="audio/*" hidden>
-        <button id="music-toggle" type="button" aria-pressed="false" disabled>Play</button>
+        <audio id="friend-song" src="music/song.mp3" preload="none" loop></audio>
+        <button id="music-toggle" type="button" aria-pressed="false">Tap to start</button>
         <span class="music-player__status" id="music-status" role="status" aria-live="polite">
-          Choose an audio file to play.
+          Add a licensed MP3 as music/song.mp3.
         </span>
       </aside>
 
@@ -80,9 +78,8 @@
           <div class="section-heading">
             <p class="eyebrow">OUR LITTLE TIME CAPSULE</p>
             <h2 id="memories-title">The memories <em>we made</em></h2>
-            <p>I treasure the memories we made, and hope there can be good ones ahead.</p>
+            <p>Little moments from our story, appearing one by one.</p>
           </div>
-          <div class="photo-grid" id="photo-grid" aria-live="polite"></div>
           <p class="photo-status" id="photo-status" role="status"></p>
         </section>
 

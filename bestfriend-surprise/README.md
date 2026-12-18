@@ -6,10 +6,8 @@
   `photos/photo-list.js`.
 - The photos softly appear and change in the background after unlocking, like
   the animated photo stage on the other page.
-- The existing photos are added to the gallery. Use the music controls to
-  choose an audio file from your device, then start or pause playback. The
-  selected file is only played locally in the browser and is not included in
-  the site; add only music you have permission to share.
+- Add an audio file you have permission to share as `music/song.mp3`. The
+  bottom music button will play or pause that local file.
 - The notes and full modal letter in `messages/messages.js` are a draft. Have
   the intended sender approve the wording before sharing the page.
 - The page credits Haide's boyfriend as its builder.

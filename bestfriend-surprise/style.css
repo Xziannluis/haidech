@@ -278,10 +278,6 @@ h2 em {
   background: rgb(35 49 40 / 94%);
 }
 
-.music-player__choose {
-  white-space: nowrap;
-}
-
 .music-player__status {
   position: absolute;
   right: 0;
@@ -445,35 +441,6 @@ main,
   margin: 0;
   color: var(--muted);
   font-size: 13px;
-}
-
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.photo-card {
-  position: relative;
-  min-height: 220px;
-  aspect-ratio: 1.15;
-  overflow: hidden;
-  border: 1px solid rgb(215 228 201 / 15%);
-  background:
-    radial-gradient(ellipse at 50% 40%, rgb(123 150 113 / 21%), transparent 55%),
-    var(--panel);
-}
-
-.photo-card img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 450ms ease;
-}
-
-.photo-card:hover img {
-  transform: scale(1.04);
 }
 
 .photo-status {
@@ -647,13 +614,8 @@ main,
 }
 
 @media (max-width: 760px) {
-  .photo-grid,
   .note-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .photo-card {
-    min-height: 180px;
   }
 
   .photo-pop-slot::after {
@@ -708,13 +670,8 @@ main,
     width: calc(100% - 34px);
   }
 
-  .photo-grid,
   .note-list {
     grid-template-columns: 1fr;
-  }
-
-  .photo-card {
-    min-height: 240px;
   }
 }
 
