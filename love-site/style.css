@@ -161,6 +161,19 @@ a:focus-visible {
   text-align: center;
 }
 
+.login-alternate {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6cbca;
+  font-size: 11px;
+  text-underline-offset: 4px;
+}
+
+.login-alternate:hover {
+  color: var(--rose-bright);
+  text-decoration: underline;
+}
+
 .backdrop {
   position: absolute;
   z-index: -1;

@@ -69,6 +69,18 @@ const PHOTO_FILES = [
   "photos/photo-60.jpg",
   "photos/photo-61.jpg",
   "photos/photo-62.jpg",
+  "photos/us/shared-01.jpg",
+  "photos/us/shared-02.jpg",
+  "photos/us/shared-03.jpg",
+  "photos/us/shared-04.jpg",
+  "photos/us/shared-05.jpg",
+  "photos/us/shared-06.jpg",
+  "photos/us/shared-07.jpg",
+  "photos/us/shared-08.jpg",
+  "photos/us/shared-09.jpg",
+  "photos/us/shared-10.jpg",
+  "photos/us/shared-11.jpg",
+  "photos/us/shared-12.jpg",
 ];
 // Clips join photos in the animated stage; add or remove MP4 paths as needed.
 const VIDEO_FILES = [

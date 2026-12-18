@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17201d">
+    <meta name="description" content="A little note for Haide from Beatrice.">
+    <title>A Note for Haide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="style.css">
+    <script src="photos/photo-list.js" defer></script>
+    <script src="messages/messages.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <section class="gate" id="password-gate" aria-labelledby="gate-title">
+      <div class="gate__card">
+        <p class="eyebrow">A LITTLE NOTE FROM BEATRICE</p>
+        <span class="gate__star" aria-hidden="true">✳</span>
+        <h1 id="gate-title">A surprise for <em>Haide</em></h1>
+        <p class="gate__intro">Enter the password to read a little message from Beatrice.</p>
+        <form class="password-form" id="password-form">
+          <label for="bestfriend-password">Our password</label>
+          <input
+            id="bestfriend-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            autofocus
+          >
+          <button type="submit">Open your surprise <span aria-hidden="true">→</span></button>
+          <p class="password-error" id="password-error" role="status" aria-live="polite"></p>
+        </form>
+        <a class="back-link" href="../love-site/">Back to your surprise</a>
+      </div>
+    </section>
+
+    <div id="surprise-site" hidden>
+      <header class="site-header">
+        <a class="wordmark" href="#home"><span aria-hidden="true">✳</span> A NOTE FOR HAIDE</a>
+        <nav aria-label="Page navigation">
+          <a href="#memories">Photo memories</a>
+          <a href="#notes">Little notes</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" id="home">
+          <p class="eyebrow">A MESSAGE FROM BEATRICE</p>
+          <h1>Haide, our friendship <em>still matters to me.</em></h1>
+          <p class="hero__copy">
+            Things have felt different between us. I want you to know I still
+            care about you and the friendship we share.
+          </p>
+          <a class="hero__link" href="#memories">Take a look around <span aria-hidden="true">↓</span></a>
+          <span class="hero__decoration" aria-hidden="true">✳</span>
+        </section>
+
+        <section class="memories section-shell" id="memories" aria-labelledby="memories-title">
+          <div class="section-heading">
+            <p class="eyebrow">OUR LITTLE TIME CAPSULE</p>
+            <h2 id="memories-title">The memories <em>we made</em></h2>
+            <p>I treasure the memories we made, and hope there can be good ones ahead.</p>
+          </div>
+          <div class="photo-grid" id="photo-grid" aria-live="polite"></div>
+          <p class="photo-status" id="photo-status" role="status"></p>
+        </section>
+
+        <section class="notes section-shell" id="notes" aria-labelledby="notes-title">
+          <div class="section-heading">
+            <p class="eyebrow">A FEW WORDS FROM BEATRICE</p>
+            <h2 id="notes-title">For you, <em>Haide</em></h2>
+          </div>
+          <div class="note-list" id="note-list"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>No pressure to reply before you are ready. I hope we can talk when it feels right.</p>
+        <span aria-hidden="true">✳</span>
+        <small class="site-footer__credit">Website built by Haide's boyfriend.</small>
+      </footer>
+    </div>
+  </body>
+</html>
