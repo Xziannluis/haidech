@@ -4,6 +4,10 @@
 - Change `BEST_FRIEND_PASSWORD` near the top of `script.js` before sharing.
 - Add this page's pictures in `photos/` and list their filenames in
   `photos/photo-list.js`.
+- The existing photos are added to the gallery. Use the music controls to
+  choose an audio file from your device, then start or pause playback. The
+  selected file is only played locally in the browser and is not included in
+  the site; add only music you have permission to share.
 - The notes and full modal letter in `messages/messages.js` are a draft. Have
   the intended sender approve the wording before sharing the page.
 - The page credits Haide's boyfriend as its builder.

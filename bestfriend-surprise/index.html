@@ -42,6 +42,20 @@
     </section>
 
     <div id="surprise-site" hidden>
+      <div class="photo-backdrop" aria-hidden="true">
+        <div class="photo-pop-stage" id="photo-pop-stage"></div>
+      </div>
+
+      <aside class="music-player" aria-label="Music controls">
+        <audio id="friend-song" preload="none"></audio>
+        <button class="music-player__choose" id="music-choose" type="button">Choose music</button>
+        <input id="music-file" type="file" accept="audio/*" hidden>
+        <button id="music-toggle" type="button" aria-pressed="false" disabled>Play</button>
+        <span class="music-player__status" id="music-status" role="status" aria-live="polite">
+          Choose an audio file to play.
+        </span>
+      </aside>
+
       <header class="site-header">
         <a class="wordmark" href="#home"><span aria-hidden="true">✳</span> A NOTE FOR HAIDE</a>
         <nav aria-label="Page navigation">
