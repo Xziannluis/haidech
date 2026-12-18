@@ -4,6 +4,8 @@
 - Change `BEST_FRIEND_PASSWORD` near the top of `script.js` before sharing.
 - Add this page's pictures in `photos/` and list their filenames in
   `photos/photo-list.js`.
+- The photos softly appear and change in the background after unlocking, like
+  the animated photo stage on the other page.
 - The existing photos are added to the gallery. Use the music controls to
   choose an audio file from your device, then start or pause playback. The
   selected file is only played locally in the browser and is not included in

@@ -22,7 +22,6 @@ const musicStatus = document.querySelector("#music-status");
 let musicObjectUrl = "";
 let photoPopSlots = [];
 let photoChangeInProgress = false;
-let photoChangeTimer = 0;
 
 const PHOTO_CHANGE_MS = 1500;
 const PHOTO_CROSSFADE_MS = 420;
@@ -125,10 +124,9 @@ async function changePopPhotos(count = 2) {
 function startPhotoPopAnimation() {
   createPhotoPopSlots();
   changePopPhotos(3);
-  const interval = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ? PHOTO_CHANGE_MS * 3
-    : PHOTO_CHANGE_MS;
-  photoChangeTimer = window.setInterval(() => changePopPhotos(2), interval);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.setInterval(() => changePopPhotos(2), PHOTO_CHANGE_MS);
+  }
 }
 
 function renderPhotos() {

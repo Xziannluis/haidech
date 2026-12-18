@@ -655,6 +655,10 @@ main,
   .photo-pop-slot::after {
     inset: 18% 15%;
   }
+
+  .photo-pop-slot:nth-child(n + 9) {
+    display: none;
+  }
 }
 
 @media (max-width: 520px) {
@@ -705,6 +709,10 @@ main,
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .photo-pop {
     transition-duration: 0.01ms !important;
   }
 }
