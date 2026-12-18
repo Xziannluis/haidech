@@ -242,41 +242,40 @@ h2 em {
 
 .music-player {
   position: fixed;
-  z-index: 3;
-  bottom: 16px;
-  left: 16px;
-  display: grid;
-  width: min(390px, calc(100vw - 32px));
-  grid-template-columns: auto auto minmax(0, 1fr);
+  z-index: 8;
+  right: clamp(16px, 4vw, 48px);
+  bottom: clamp(16px, 4vh, 36px);
+  display: flex;
   align-items: center;
   gap: 9px;
-  padding: 11px;
-  border: 1px solid rgb(215 228 201 / 20%);
-  background: rgb(17 25 22 / 94%);
-  box-shadow: 0 8px 30px rgb(0 0 0 / 25%);
 }
 
 .music-player button {
   display: inline-flex;
-  min-height: 36px;
+  min-height: 42px;
   align-items: center;
   justify-content: center;
-  padding: 0 11px;
-  border: 1px solid var(--sage);
-  border-radius: 2px;
-  background: var(--sage);
-  color: #1a241d;
+  padding: 0 16px;
+  border: 1px solid rgb(191 208 180 / 56%);
+  border-radius: 999px;
+  background: rgb(12 17 14 / 88%);
+  color: var(--mint);
   cursor: pointer;
   font: 600 10px var(--sans);
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(8px);
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
 .music-player button:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: 0.72;
 }
 
 .music-player button:not(:disabled):hover {
-  background: var(--mint);
+  transform: translateY(-2px);
+  border-color: var(--mint);
+  background: rgb(35 49 40 / 94%);
 }
 
 .music-player__choose {
@@ -284,12 +283,17 @@ h2 em {
 }
 
 .music-player__status {
-  min-width: 0;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 9px);
+  width: max-content;
+  max-width: min(280px, 80vw);
   overflow: hidden;
-  color: var(--muted);
-  font-size: 10px;
+  color: #dce5d8;
+  font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-align: right;
 }
 
 .site-header {
@@ -662,6 +666,16 @@ main,
 }
 
 @media (max-width: 520px) {
+  .music-player {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .music-player button {
+    min-height: 40px;
+    padding-inline: 13px;
+  }
+
   .site-header {
     min-height: 66px;
     padding-inline: 17px;
