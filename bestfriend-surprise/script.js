@@ -1,5 +1,5 @@
 // Change this value before sharing the best-friend page.
-const BEST_FRIEND_PASSWORD = "bestfriend";
+const BEST_FRIEND_PASSWORD = "takoyakidapit711";
 
 const passwordForm = document.querySelector("#password-form");
 const passwordInput = document.querySelector("#bestfriend-password");
